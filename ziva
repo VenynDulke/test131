@@ -1,0 +1,120 @@
+/* --- 1. FONDO DE LA PANTALLA DE INGRESO --- */
+#entrance-screen {
+    position: fixed;
+    inset: 0; /* Ocupa toda la pantalla */
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    /* Color de fondo rosado/oscuro semitransparente */
+    background: rgba(20, 5, 20, 0.7); 
+    
+    /* Efecto de vidrio borroso */
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    
+    transition: all 1s ease-in-out;
+}
+
+/* Clase para ocultarlo con animación (se agrega con JS) */
+.entrance-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.1); /* Efecto zoom al desaparecer */
+}
+
+/* --- 2. ESTILO DEL TEXTO "ZIVA" --- */
+.text-ultimate {
+    display: inline-block; 
+    font-family: 'Pinyon Script', cursive; /* Requiere importar la fuente */
+    font-size: 118px;
+    font-weight: 900;
+    text-align: center;
+    margin: 0;
+    line-height: 1.2;
+    padding: 0 10px; 
+    
+    /* Gradiente de rayas rosas (Efecto Caramelo) */
+    background-color: #ff29d1;
+    background-image: repeating-linear-gradient(45deg, #ff29d1 0px, #ff29d1 10px, #ff57db 10px, #ff57db 20px);
+    background-size: 200% 200%;
+    
+    /* Recorte del texto para que el fondo se vea solo en las letras */
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    
+    /* Bordes y Sombra */
+    -webkit-text-stroke: 0;
+    filter: drop-shadow(0 0 10px #570044);
+    
+    /* Animación de movimiento */
+    animation: stripe-move-d1 3s linear infinite;
+}
+
+/* Keyframes para mover las rayas del texto */
+@keyframes stripe-move-d1 { 
+    0% { background-position: 0% 0%; } 
+    100% { background-position: 200% 200%; } 
+}
+
+/* Ajuste para móviles */
+@media (max-width: 768px) {
+    .text-ultimate { font-size: 59px; }
+}
+
+/* --- 3. ESTILO DEL BOTÓN "ENTER" --- */
+.btn-enter {
+    position: relative;
+    margin-top: 2rem;
+    padding: 15px 50px;
+    font-family: 'Outfit', sans-serif; /* Fuente del botón */
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #fff;
+    background: transparent;
+    border: 2px solid #ff00ff; /* Borde Neón */
+    border-radius: 50px;
+    text-transform: uppercase;
+    cursor: pointer;
+    overflow: hidden; /* Importante para el efecto de brillo */
+    transition: all 0.4s ease;
+    
+    /* Sombra inicial suave */
+    box-shadow: 0 0 10px #ff00ff, inset 0 0 10px #ff00ff;
+    z-index: 1;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Pseudo-elemento para el barrido de luz (Shine effect) */
+.btn-enter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%; /* Empieza fuera a la izquierda */
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    transition: 0.5s;
+    z-index: -1;
+}
+
+/* Animación al pasar el mouse por el botón */
+.btn-enter:hover::before {
+    left: 100%; /* Se mueve a la derecha */
+    transition: 0.7s;
+}
+
+.btn-enter:hover {
+    background: rgba(255, 0, 255, 0.2);
+    /* Brillo intenso al hover */
+    box-shadow: 0 0 50px #ff00ff, inset 0 0 20px #ff00ff;
+    transform: scale(1.1); /* Crece un poco */
+    text-shadow: 0 0 10px rgba(255,255,255,0.8);
+    border-color: #fff;
+}
+inicio.txt
